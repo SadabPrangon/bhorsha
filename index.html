@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhorsha – shop with reviews you can trust</title>
+<meta name="claude:search" content="Bhorsha is a modern product comparison website for Bangladeshi online shoppers. It compares the same product across Daraz, Chaldal, Pickaboo and Facebook shops by price, quality and a review trust score from a BUS 101 research study. Search, filter, sort and compare offers. Sample data for a class project.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#0d1a14;--mut:#5d6e65;--line:#e1e8e3;--acc:#0a8f5c;--acc2:#d7f5e5;--lime:#c6f432;--hot:#ef4a3c;--warn:#d98a0b;--shadow:0 10px 30px rgba(10,40,25,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09100c;--card:#121c16;--ink:#e9f3ec;--mut:#93a89b;--line:#22322a;--acc:#3ddc97;--acc2:#143323;--hot:#ff7466;--warn:#f2b14e;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09100c;--card:#121c16;--ink:#e9f3ec;--mut:#93a89b;--line:#22322a;--acc:#3ddc97;--acc2:#143323;--hot:#ff7466;--warn:#f2b14e;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+*,*:before,*:after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hind Siliguri",system-ui,sans-serif}
+h1,h2,h3,.disp{font-family:Sora,"Hind Siliguri",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 21px Sora,sans-serif;display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.nav nav a{color:var(--mut);text-decoration:none;font-weight:500;margin-left:22px;transition:color .15s}
+.nav nav a:hover{color:var(--ink)}
+/* hero */
+.hero{background:#07130d;color:#eaf6ee;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(61,220,151,.35),transparent 65%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font-size:clamp(36px,6vw,68px);font-weight:800;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:#a9c4b4;font-size:18px;max-width:46ch;margin:18px 0 26px}
+.search{display:flex;background:#fff;border-radius:14px;padding:6px;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.search input{flex:1;border:0;background:none;font:inherit;padding:10px 14px;color:#0d1a14;min-width:0}
+.search input:focus-visible{outline:none}
+.search button{border:0;border-radius:10px;background:var(--lime);color:#10200a;font:600 15px Sora,sans-serif;padding:0 20px;cursor:pointer}
+.hero .tag{margin-top:14px;font-size:13px;color:#7fa08c}
+.demo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;backdrop-filter:blur(8px)}
+.demo h3{font-size:15px;color:#a9c4b4;font-weight:500;margin-bottom:14px}
+.demo .it{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
+.demo .it:first-of-type{border-top:0}
+.demo .it b{flex:1}
+.demo .it small{display:block;color:#7fa08c;font-weight:400}
+/* ring */
+.ring{--v:80;--c:var(--acc);width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--v)*1%),rgba(128,150,138,.25) 0);display:grid;place-items:center;flex:none;position:relative}
+.ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ringbg,var(--card))}
+.ring span{position:relative;font:700 14px Sora,sans-serif}
+.demo .ring{--ringbg:#12261b;--c:var(--lime)}
+.ring.mid{--c:var(--warn)}.ring.low{--c:var(--hot)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-34px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.stat b{font:800 28px Sora,sans-serif;display:block;color:var(--acc)}
+.stat span{font-size:14px;color:var(--mut)}
+/* shop */
+section{padding:56px 0 8px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+.sh p{color:var(--mut);margin:6px 0 0;max-width:58ch}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 17px;font:500 15px inherit;font-family:inherit;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.ph{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.ico{width:52px;height:52px;border-radius:15px;background:var(--acc2);display:grid;place-items:center;font-size:26px;flex:none}
+.ph h3{font-size:18px;font-weight:700;line-height:1.2}
+.ph small{color:var(--mut)}
+.offer{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:11px 12px;border-radius:14px;border:1px solid transparent;transition:background .15s}
+.offer:hover{background:color-mix(in srgb,var(--acc2) 50%,transparent)}
+.offer.best{background:var(--acc2);border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
+.offer .nm{font-weight:600;line-height:1.25}
+.offer .nm small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.pill{font:600 11px Sora,sans-serif;background:var(--acc);color:var(--bg);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.price{font:700 17px Sora,sans-serif;text-align:right}
+.price small{display:block;font:400 12px "Hind Siliguri",sans-serif;color:var(--mut)}
+.tg{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:18px;line-height:1;transition:all .15s}
+.tg:hover{border-color:var(--acc);color:var(--acc)}
+.tg[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.det{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);padding-left:60px;margin-top:-6px}
+#empty{color:var(--mut)}
+/* how */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.panel h3{font-size:19px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:11px 0;font-size:15px}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.panel p,.panel li{color:var(--mut);margin:0 0 10px}
+.panel ul{padding-left:18px;margin:0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{color:var(--mut);font-weight:500}
+/* dock + compare */
+#dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 8px 8px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:calc(100% - 24px)}
+#dock[hidden]{display:none}
+.btn{font:600 14px Sora,sans-serif;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;background:var(--lime);color:#10200a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.g{background:transparent;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 40%,transparent)}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(880px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,12,8,.6);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:20px}
+.dh button{background:none;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;color:var(--ink);cursor:pointer;font-size:18px}
+.win{color:var(--acc);font-weight:600}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 90px;color:var(--mut);font-size:14px}
+@media(max-width:860px){.hero .wrap,.how{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="logo" href="#top"><i>✓</i>Bhorsha</a>
+<nav><a href="#shop">Compare</a><a href="#how">Trust score</a><a href="#study">Research</a></nav></div></header>
+
+<div class="hero" id="top"><div class="wrap">
+<div>
+<h1>Shop with reviews you can <em>trust</em>.</h1>
+<p>See the same product on Daraz, Chaldal, Pickaboo and Facebook shops. Compare price, quality and how believable the reviews are.</p>
+<form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Search earbuds, rice, phone…" aria-label="Search products"><button type="submit">Search</button></form>
+<div class="tag">Sample data for a BUS 101 class project, not live listings.</div>
+</div>
+<div class="demo" aria-label="Example trust scores"><h3>Earbuds: who has the most trustworthy reviews?</h3><div id="demo"></div></div>
+</div></div>
+
+<main class="wrap">
+<div class="stats">
+<div class="stat"><b>200</b><span>online shoppers surveyed</span></div>
+<div class="stat"><b>0.341</b><span>effect of review credibility, the strongest</span></div>
+<div class="stat"><b>50.5%</b><span>use Daraz as their main platform</span></div>
+<div class="stat"><b>4 of 4</b><span>review features significantly raise intention</span></div>
+</div>
+
+<section id="shop">
+<div class="sh"><div><h2>Compare offers</h2><p>The green row has the highest trust score. Tap + on two to four offers to compare them side by side.</p></div>
+<select id="sort" aria-label="Sort offers"><option value="trust">Highest trust score</option><option value="price">Lowest price</option><option value="value">Best value</option></select></div>
+<div class="chips" id="cats" role="group" aria-label="Category"></div>
+<div class="grid" id="list"></div>
+<p id="empty" hidden>No products match. Clear the search or pick another category.</p>
+</section>
+
+<section id="how">
+<div class="sh"><div><h2>How the trust score works</h2><p>Each offer scores out of 100, using four review features weighted by how strongly they predicted purchase intention in our survey.</p></div></div>
+<div class="how">
+<div class="panel"><h3>Weight of each feature</h3><div id="weights"></div></div>
+<div class="panel"><h3>What each one means</h3><ul>
+<li><strong>Credibility:</strong> verified buyers who describe real use.</li>
+<li><strong>Sentiment:</strong> share of positive reviews.</li>
+<li><strong>Rating:</strong> average stars out of 5.</li>
+<li><strong>Volume:</strong> number of reviews. It counts least.</li>
+<li><strong>Value:</strong> trust points per ৳1,000.</li></ul></div>
+</div>
+</section>
+
+<section id="study">
+<div class="sh"><div><h2>What the research found</h2><p>Survey of 200 active online shoppers aged 18–45 in Bangladesh. Facebook commerce was the main platform for 20.5% and Chaldal for 18.5%.</p></div></div>
+<div class="scroll"><table>
+<thead><tr><th>Review feature</th><th>Correlation (r)</th><th>Regression β</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Review credibility</td><td>0.319</td><td>0.341</td><td>Strongest predictor</td></tr>
+<tr><td>Review sentiment</td><td>0.315</td><td>0.327</td><td>Strong</td></tr>
+<tr><td>Customer ratings</td><td>0.243</td><td>0.266</td><td>Significant</td></tr>
+<tr><td>Number of reviews</td><td>0.171</td><td>0.175</td><td>Smallest effect</td></tr>
+</tbody></table></div>
+<p style="color:var(--mut);font-size:14px">R² = 0.306, F(4,195) = 21.49, p &lt; 0.001. Convenience sample, young and urban, so results may not fit every shopper.</p>
+<div class="cols">
+<div class="panel"><h3>For shoppers</h3><ul><li>Read detailed reviews before the star average.</li><li>Prefer verified-purchase reviews.</li><li>Check the lowest-rated reviews for real problems.</li></ul></div>
+<div class="panel"><h3>For sellers</h3><p>Ask verified buyers for detailed reviews and answer negative feedback by fixing the problem.</p></div>
+<div class="panel"><h3>For platforms</h3><p>Show verified badges and reviewer reputation, and make positive and negative reviews easy to filter.</p></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">Bhorsha · BUS 101 Final Research Presentation, Group Eagle · Instructor: Sohel Imroj Sayeed · Sources include BTRC (2023), BBS (2025) and ResearchAndMarkets (2024).</div></footer>
+
+<div id="dock" hidden><span id="dt"></span><button class="btn" id="open">Compare</button><button class="btn g" id="clear">Clear</button></div>
+<dialog id="dlg" aria-labelledby="dtl"><div class="dh"><h3 id="dtl">Side-by-side comparison</h3><button id="x" aria-label="Close">×</button></div><div class="scroll" id="ct" style="border:0;border-radius:0"></div></dialog>
+
+<script>
+(function(){
+var W={cred:.341,sent:.327,rate:.266,vol:.175},WT=W.cred+W.sent+W.rate+W.vol;
+var P=[
+{n:"Redmi Note 13 (8GB/128GB)",c:"Phones",e:"📱",d:"Warranty varies by seller.",o:[["Daraz",21990,4.5,2840,81,88,"Daraz Mall"],["Pickaboo",22490,4.7,960,94,93,"Official warranty"],["Facebook shop",20500,4.0,180,52,70,"No return policy"]]},
+{n:"Wireless earbuds (QCY T13)",c:"Electronics",e:"🎧",d:"ENC and touch controls.",o:[["Daraz",1890,4.3,5100,66,80,"Cash on delivery"],["Pickaboo",2090,4.5,740,91,90,"7-day check"],["Facebook shop",1650,3.8,95,44,62,"Advance payment"]]},
+{n:"Rice cooker 1.8L",c:"Home",e:"🍚",d:"Non-stick pot, keep-warm.",o:[["Daraz",3290,4.4,1320,77,85,"Seller warranty"],["Pickaboo",3590,4.6,310,92,91,"1 year warranty"],["Facebook shop",2950,3.9,60,48,66,"Delivery varies"]]},
+{n:"Miniket rice, 5 kg",c:"Grocery",e:"🌾",d:"Packaged, same weight.",o:[["Chaldal",520,4.6,8400,90,94,"Same-day delivery"],["Daraz",545,4.2,2100,70,82,"Slower delivery"],["Facebook shop",495,3.7,140,40,60,"Weight complaints"]]},
+{n:"Mustard oil, 5 L",c:"Grocery",e:"🫙",d:"Sealed, named brand.",o:[["Chaldal",1010,4.6,6200,89,93,"Seal checked"],["Daraz",1060,4.3,1800,72,84,"Mall seller"],["Facebook shop",940,3.6,210,38,57,"Fake oil reports"]]},
+{n:"Smartwatch (Amazfit Bip 5)",c:"Electronics",e:"⌚",d:"1.91 inch screen, GPS.",o:[["Pickaboo",9990,4.6,520,95,92,"Official warranty"],["Daraz",9490,4.4,860,76,86,"Mall and non-mall"],["Facebook shop",8200,3.7,70,35,58,"Copy-item warnings"]]},
+{n:"Cotton panjabi (men’s)",c:"Fashion",e:"👕",d:"Eid collection, regular fit.",o:[["Facebook shop",1450,4.4,1900,58,83,"Photo reviews"],["Daraz",1290,4.1,3600,64,76,"Size complaints"]]},
+{n:"Power bank 20,000 mAh",c:"Electronics",e:"🔋",d:"Fast charge, two outputs.",o:[["Daraz",2490,4.4,3900,73,84,"Daraz Mall"],["Pickaboo",2690,4.6,630,93,92,"Official warranty"],["Facebook shop",2150,3.8,110,45,63,"No invoice"]]}
+];
+P.forEach(function(p){p.o=p.o.map(function(r){var x={s:r[0],p:r[1],r:r[2],v:r[3],cr:r[4],se:r[5],t:r[6],id:p.n+"|"+r[0],prod:p.n};
+var vol=Math.min(1,Math.log10(x.v)/3.8);
+x.trust=Math.round(100*(W.cred*x.cr/100+W.sent*x.se/100+W.rate*x.r/5+W.vol*vol)/WT);x.val=x.trust/(x.p/1000);return x})});
+var cat="All",sel={},$=function(i){return document.getElementById(i)};
+var cats=["All"].concat(P.map(function(p){return p.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+function money(n){return "৳"+n.toLocaleString("en-US")}
+function rc(v){return v>=80?"":v>=60?" mid":" low"}
+function ring(v){return '<div class="ring'+rc(v)+'" style="--v:'+v+'" role="img" aria-label="Trust score '+v+' out of 100"><span>'+v+'</span></div>'}
+function drawChips(){$("cats").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+function draw(){
+var q=$("q").value.trim().toLowerCase(),s=$("sort").value,h="";
+P.forEach(function(p){
+if(cat!=="All"&&p.c!==cat)return;if(q&&(p.n+" "+p.c).toLowerCase().indexOf(q)<0)return;
+var top=p.o.reduce(function(a,b){return b.trust>a.trust?b:a});
+var o=p.o.slice().sort(function(a,b){return s==="price"?a.p-b.p:s==="value"?b.val-a.val:b.trust-a.trust});
+h+='<article class="prod"><div class="ph"><div class="ico" aria-hidden="true">'+p.e+'</div><div><h3>'+p.n+'</h3><small>'+p.d+'</small></div></div>'+o.map(function(x){
+return '<div class="offer'+(x===top?' best':'')+'">'+ring(x.trust)+'<div class="nm">'+x.s+(x===top?'<span class="pill">Best trust</span>':'')+'<small>'+x.t+'</small></div><div class="price">'+money(x.p)+'<small>Value '+x.val.toFixed(1)+'</small></div><button class="tg" data-id="'+x.id+'" aria-pressed="'+!!sel[x.id]+'" aria-label="Compare '+x.s+' '+p.n+'">'+(sel[x.id]?'✓':'+')+'</button>'+
+'<div class="det"><span>★ '+x.r.toFixed(1)+' ('+x.v.toLocaleString("en-US")+' reviews)</span><span>'+x.cr+'% verified &amp; detailed</span><span>'+x.se+'% positive</span></div></div>'}).join("")+'</article>'});
+$("list").innerHTML=h;$("empty").hidden=!!h}
+function all(){var a=[];P.forEach(function(p){a=a.concat(p.o)});return a}
+function dock(){var k=Object.keys(sel).length;$("dock").hidden=!k;$("dt").textContent=k+" selected";$("open").disabled=k<2}
+$("cats").addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cat=c;drawChips();draw()}});
+$("sf").addEventListener("submit",function(e){e.preventDefault();draw();$("shop").scrollIntoView()});
+$("q").addEventListener("input",draw);$("sort").addEventListener("change",draw);
+$("list").addEventListener("click",function(e){var b=e.target.closest(".tg");if(!b)return;var id=b.getAttribute("data-id");
+if(sel[id])delete sel[id];else{if(Object.keys(sel).length>=4){$("dt").textContent="Up to 4 offers";return}sel[id]=1}
+b.setAttribute("aria-pressed",!!sel[id]);b.textContent=sel[id]?"✓":"+";dock()});
+$("clear").addEventListener("click",function(){sel={};dock();draw()});
+$("x").addEventListener("click",function(){$("dlg").close()});
+$("open").addEventListener("click",function(){
+var a=all().filter(function(x){return sel[x.id]});
+var mx=Math.max.apply(null,a.map(function(x){return x.trust})),mn=Math.min.apply(null,a.map(function(x){return x.p}));
+var rows=[["Product",function(x){return x.prod}],["Store",function(x){return x.s}],["Price",function(x){return money(x.p)}],["Trust score",function(x){return x.trust+"/100"}],["Rating",function(x){return "★ "+x.r.toFixed(1)}],["Reviews",function(x){return x.v.toLocaleString("en-US")}],["Verified &amp; detailed",function(x){return x.cr+"%"}],["Positive",function(x){return x.se+"%"}],["Value per ৳1,000",function(x){return x.val.toFixed(1)}],["Note",function(x){return x.t}]];
+$("ct").innerHTML='<table><tbody>'+rows.map(function(r){return '<tr><th>'+r[0]+'</th>'+a.map(function(x){var b=(r[0]==="Trust score"&&x.trust===mx)||(r[0]==="Price"&&x.p===mn);return '<td'+(b?' class="win"':'')+'>'+r[1](x)+(b?" ✓":"")+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+$("dlg").showModal()});
+var e=P[1].o.slice().sort(function(a,b){return b.trust-a.trust});
+$("demo").innerHTML=e.map(function(x){return '<div class="it">'+ring(x.trust)+'<b>'+x.s+'<small>'+money(x.p)+' · '+x.cr+'% verified</small></b></div>'}).join("");
+$("weights").innerHTML=[["Credibility",W.cred],["Sentiment",W.sent],["Rating",W.rate],["Volume",W.vol]].map(function(r){var pc=Math.round(r[1]/WT*100);return '<div class="bar"><span>'+r[0]+'</span><i><b style="width:'+pc*2.4+'%"></b></i><strong>'+pc+'%</strong></div>'}).join("");
+drawChips();draw();dock();
+})();
+</script>
+</body>
+</html>
